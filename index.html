@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FAQ-SMARTBYPASS PERGUNTAS E RESPOSTAS FREQUENTES 2026.</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f7f6;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+        .container {
+            background-color: white;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            width: 100%;
+            max-width: 800px;
+        }
+        .logo-tke {
+            display: block;
+            margin: 0 auto 20px auto;
+            max-width: 250px;
+            height: auto;
+        }
+        h2 { 
+            color: #030303; 
+            text-align: center; 
+            margin-bottom: 35px; 
+            font-size: 22px;
+            letter-spacing: 0.5px;
+        }
+        
+       
+        .bloco-faq {
+            margin-bottom: 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            overflow: hidden;
+            transition: 0.3s;
+        }
+        .botao-pergunta {
+            width: 100%;
+            background-color: #f8f9fa;
+            color: #6a41ca;
+            text-align: left;
+            padding: 18px;
+            font-size: 15px;
+            font-weight: 600;
+            border: none;
+            outline: none;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: background-color 0.2s;
+        }
+        .botao-pergunta:hover {
+            background-color: #e9ecef;
+        }
+        
+        .conteudo-resposta {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out;
+            background-color: #fff;
+        }
+        .texto-resposta {
+            padding: 18px;
+            color: #070707;
+            font-size: 14.5px;
+            line-height: 1.6;
+            border-top: 1px solid #eee;
+            background-color: #fdfdfd;
+        }
+        
+       
+        .img-resposta {
+            display: block;
+            margin: 15px auto 5px auto;
+            max-width: 100%;
+            height: auto;
+            max-height: 250px;
+            border-radius: 6px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+        }
+        
+      
+        .seta {
+            transition: transform 0.3s;
+            font-size: 12px;
+            color: #c26208;
+            margin-left: 10px;
+        }
+        .bloco-faq.ativo .seta {
+            transform: rotate(180deg);
+        }
+        .bloco-faq.ativo {
+            border-color: #ff6600; /* Cor laranja sutil combinando com a TKE */
+            box-shadow: 0 2px 8px rgba(255, 102, 0, 0.15);
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <img class="logo-tke" src="logo-tke.png" alt="Logo TKE">
+    
+    <h2>SMARTBYPASS – PERGUNTAS E RESPOSTAS FREQUENTES 2026</h2>
+    
+    <div id="lista-perguntas"></div>
+</div>
+
+<script>
+
+    const bancoDeDados = [
+        { 
+            pergunta: "1) Qual cabo e carregador posso utilizar no Smartbypass?", 
+            resposta: "O conjunto Smartbypass já vem com o cabo USB-tipo C e na outra ponta vem o USB-tipo A para conectar em carregador de celular ou na saída USB veicular.", 
+            imagem: "cabo-tipo-c.png" 
+        },
+        { 
+            pergunta: "2) Como saber que o Smartbypass está em processo de carga e quando está 100% carregado?", 
+            resposta: "Na janela traseira do Smartbypass onde entra o conector USB-C pode-se ver um LED bicolor que acende em vermelho carregando e acenderá na cor azul quando estiver com 100% de carga.",
+            imagem: "smart-bypass.jpeg" 
+        },
+        { 
+            pergunta: "3) Qual autonomia quando 100% carregado? O uso mais frequente reduz essa autonomia?", 
+            resposta: "A autonomia em plena operação ou em estado de dormência é de 1 semana. Não há alteração de autonomia em nenhuma condição de uso. Recomenda-se verificar a carga pelo aplicativo Smartbypass e conectar ao carregador uma vez por semana. Com carga insuficiente o Smartbypass não opera e mantém o alerta de bateria baixa na ferramenta e no aplicativo. ", 
+            imagem: "" 
+        },
+        { 
+            pergunta: "4) É possível desligar o Smartbypass? Porque ele permanece ligado 100% do tempo?", 
+            resposta: "Sim, somente pelo time de administrador se ficar em estoque. Não é recomendável desligar o Smartbypass e deve estar ligado 100% do tempo mesmo em dormência ou sem atividade de análise para que as supervisões de segurança dos contatos operem corretamente.", 
+            imagem: "" 
+        },
+        { 
+            pergunta: "5) Há risco do Smartbypass desligar os reles por si próprio antes do tempo programado, por exemplo quando me distancio dele, que eventualmente pudesse me colocar em risco de ficar preso ?", 
+            resposta: "Não há risco do smartbypass desligar por si proprio, • <b>Alerta de Tempo:</b> Notificações a cada 10 minutos e um aviso final faltando 1 minuto para o término da contagem.",
+            imagem: ""
+        },
+        {
+            pergunta: "6) Perdi o Smartbypass; a TKE poderia localiza-lo ou rastrea-lo pelas coordenadas de geolocalização?",
+            resposta: "Não, pois a geolocalização opera sempre para monitorar o distanciamento do ponto em que você altera o tempo de análise no seu celular vinculado ao Smartbypass. Após este período de dormência o aplicativo para a supervisão.",
+            imagem: ""
+        },
+        {
+            pergunta: "7) É possível controlar o Smartbypass a distância?",
+            resposta: "Não, a distância da geolocalização é sempre fixa em 200 metros do ponto que ativa o tempo de análise.",
+            imagem: ""
+        },
+        {
+            pergunta: "8) Como proceder quando Smartbypass for danificado ou apresentar defeito?",
+            resposta: "Você como portador da ferramenta deve comunicar ao seu supervisor e devolvê-la à DLOG local, preencher o QCR com a justificativa da falha e solicitar a substituição. A baixa do Smartbypass defeituoso e o cadastro da nova deve ser realizada pelos responsáveis da filial, oriente-se pelo técnico OSH local.",
+            imagem: ""
+        },
+        {
+            pergunta: "9) Como devo proceder para ajustar o novo tempo de teste para continuar a avaliação por considerar que o tempo é insuficiente?",
+            resposta: "O tempo de análise pode ser alterado da seguinte forma: aproxime-se do Smartbypass, acione o botão “acordar” e no aplicativo acione um dos botões de seleção de tempo: 15, 30 ou 60 minutos e a contagem inicia novamente, assim pode voltar à sua atividade.",
+            imagem: ""
+        },
+        {
+            pergunta: "10) É possível usar a ferramenta Smartbypass sem carga na bateria ou o Smartbypass desligado?",
+            resposta: "Não, o Smartbypass necessita de carga na bateria e ficar sempre ligado para que as funções de uso seguro operem de forma ativa durante os testes com a ferramenta.",
+            imagem: ""
+        }
+    ];
+
+    function carregarBlocos() {
+        const containerLista = document.getElementById("lista-perguntas");
+        
+        bancoDeDados.forEach((item, index) => {
+            const bloco = document.createElement("div");
+            bloco.className = "bloco-faq";
+            
+            let tagImagem = "";
+            if (item.imagem !== "") {
+                tagImagem = `<img class="img-resposta" src="${item.imagem}" alt="Imagem Explicativa">`;
+            }
+            
+            bloco.innerHTML = `
+                <button class="botao-pergunta" onclick="alternarBloco(this)">
+                    <span>${item.pergunta}</span>
+                    <span class="seta">▼</span>
+                </button>
+                <div class="conteudo-resposta">
+                    <div class="texto-resposta">
+                        ${item.resposta}
+                        ${tagImagem}
+                    </div>
+                </div>
+            `;
+            
+            containerLista.appendChild(bloco);
+        });
+    }
+
+    function alternarBloco(botao) {
+        const blocoAtual = botao.parentElement;
+        const conteudo = blocoAtual.querySelector(".conteudo-resposta");
+        
+        const abrindo = !blocoAtual.classList.contains("ativo");
+
+        document.querySelectorAll(".bloco-faq").forEach(b => {
+            b.classList.remove("ativo");
+            b.querySelector(".conteudo-resposta").style.maxHeight = null;
+        });
+        
+        if (abrindo) {
+            blocoAtual.classList.add("ativo");
+            conteudo.style.maxHeight = conteudo.scrollHeight + "px";
+        }
+    }
+
+    carregarBlocos();
+</script>
+
+</body>
+</html>
